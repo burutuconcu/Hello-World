@@ -1,0 +1,299 @@
+/**
+ * Global Styles - CSS toàn cục
+ * File này chứa tất cả các style dùng chung cho toàn bộ website
+ * Sử dụng CSS variables (custom properties) để dễ dàng quản lý theme
+ */
+
+/* ========================================
+   CSS VARIABLES - Biến CSS cho theme
+   ======================================== */
+:root {
+  /* Màu sắc (Color Palette) */
+  --color-primary: #2563eb; /* Xanh dương chính */
+  --color-primary-dark: #1e40af; /* Xanh dương đậm */
+  --color-primary-light: #dbeafe; /* Xanh dương nhạt */
+  --color-secondary: #f59e0b; /* Cam vàng */
+  --color-text-dark: #1f2937; /* Text đậm */
+  --color-text-light: #6b7280; /* Text nhạt */
+  --color-bg: #ffffff; /* Nền trắng */
+  --color-bg-light: #f3f4f6; /* Nền xám nhạt */
+  --color-border: #e5e7eb; /* Border xám */
+
+  /* Kích thước Font (Font Sizes) */
+  --font-size-xs: 0.75rem; /* 12px */
+  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-base: 1rem; /* 16px */
+  --font-size-lg: 1.125rem; /* 18px */
+  --font-size-xl: 1.25rem; /* 20px */
+  --font-size-2xl: 1.5rem; /* 24px */
+  --font-size-3xl: 1.875rem; /* 30px */
+  --font-size-4xl: 2.25rem; /* 36px */
+  --font-size-5xl: 3rem; /* 48px */
+
+  /* Font Families (Font chữ) */
+  --font-family-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+    'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica
+    Neue', sans-serif;
+  --font-family-mono: 'Courier New', Courier, monospace;
+
+  /* Spacing (Khoảng cách) */
+  --spacing-xs: 0.25rem; /* 4px */
+  --spacing-sm: 0.5rem; /* 8px */
+  --spacing-md: 1rem; /* 16px */
+  --spacing-lg: 1.5rem; /* 24px */
+  --spacing-xl: 2rem; /* 32px */
+  --spacing-2xl: 3rem; /* 48px */
+  --spacing-3xl: 4rem; /* 64px */
+
+  /* Border Radius */
+  --radius-sm: 0.25rem; /* 4px */
+  --radius-md: 0.5rem; /* 8px */
+  --radius-lg: 1rem; /* 16px */
+  --radius-full: 9999px;
+
+  /* Transition Duration (Thời gian chuyển động) */
+  --transition-fast: 150ms ease-in-out;
+  --transition-base: 300ms ease-in-out;
+  --transition-slow: 500ms ease-in-out;
+
+  /* Shadow (Bóng đổ) */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* ========================================
+   RESET & BASE STYLES
+   ======================================== */
+
+/* Reset mặc định cho tất cả các phần tử */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* HTML & Body */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--color-text-dark);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography - Các thẻ văn bản */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.2;
+  font-weight: 700;
+  margin-bottom: var(--spacing-md);
+}
+
+p {
+  margin-bottom: var(--spacing-md);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+/* ========================================
+   MAIN LAYOUT STYLES
+   ======================================== */
+
+/* Container - Vùng chứa chính */
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: var(--spacing-xl);
+  background: linear-gradient(
+    135deg,
+    #667eea 0%,
+    #764ba2 100%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+/* Thêm hiệu ứng nền động */
+.container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: float 20s infinite linear;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(50px, 50px);
+  }
+}
+
+/* Hero Section - Phần nội dung chính */
+.hero-section {
+  text-align: center;
+  max-width: 600px;
+  z-index: 1;
+  position: relative;
+  animation: fadeIn var(--transition-slow);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Title - Tiêu đề chính */
+.title {
+  font-size: var(--font-size-5xl);
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: var(--spacing-lg);
+  text-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  letter-spacing: -0.02em;
+}
+
+/* Description - Đoạn mô tả */
+.description {
+  font-size: var(--font-size-lg);
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: var(--spacing-2xl);
+  line-height: 1.8;
+}
+
+/* CTA Button - Nút hành động */
+.cta-button {
+  display: inline-block;
+  padding: var(--spacing-md) var(--spacing-2xl);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: #ffffff;
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  font-family: var(--font-family-sans);
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  background-color: var(--color-bg-light);
+}
+
+.cta-button:active {
+  transform: translateY(0);
+}
+
+/* Footer - Chân trang */
+.footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--spacing-lg);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: var(--font-size-sm);
+  z-index: 1;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN - Thiết kế phản hồi
+   ======================================== */
+
+/* Tablet (768px trở lên) */
+@media (max-width: 768px) {
+  .title {
+    font-size: var(--font-size-4xl);
+  }
+
+  .description {
+    font-size: var(--font-size-base);
+  }
+
+  .container {
+    padding: var(--spacing-lg);
+  }
+}
+
+/* Mobile (480px trở lên) */
+@media (max-width: 480px) {
+  .title {
+    font-size: var(--font-size-3xl);
+  }
+
+  .description {
+    font-size: var(--font-size-sm);
+  }
+
+  .container {
+    padding: var(--spacing-md);
+  }
+
+  .cta-button {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY - Hỗ trợ tiếp cận
+   ======================================== */
+
+/* Giảm motion cho người dễ bị chóng mặt */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Dark mode support (nếu người dùng bật dark mode) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text-dark: #f3f4f6;
+    --color-text-light: #d1d5db;
+    --color-bg: #1f2937;
+    --color-bg-light: #111827;
+  }
+}
